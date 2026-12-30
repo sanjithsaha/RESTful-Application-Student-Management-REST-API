@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Add student (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 24044,\n  \"name\": \"Sanjith Saha\",\n  \"email\": \"it24044@mbstu.ac.bd\",\n  \"department\": \"ICT\",\n  \"semester\": \"3rd year 1st semester\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Get all (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/students"
+      }
+    },
+    {
+      "name": "3. Get by ID (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/students/24044"
+      }
+    },
+    {
+      "name": "4. Update (200)",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/api/students/24044",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 24044,\n  \"name\": \"Sanjith Saha\",\n  \"email\": \"it24044@mbstu.ac.bd\",\n  \"department\": \"ICT\",\n  \"semester\": \"3rd year 2nd semester\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Duplicate (409)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 24044,\n  \"name\": \"Sanjith Saha\",\n  \"email\": \"it24044@mbstu.ac.bd\",\n  \"department\": \"ICT\",\n  \"semester\": \"3rd year 1st semester\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Filter by department (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/students?department=ICT"
+      }
+    },
+    {
+      "name": "7. Invalid data (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 5,\n  \"name\": \"Sanjith Saha\",\n  \"email\": \"not-an-email\",\n  \"department\": \"ICT\",\n  \"semester\": \"3rd year 1st semester\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Delete (200)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/api/students/24044"
+      }
+    },
+    {
+      "name": "9. Get deleted student (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/students/24044"
+      }
+    }
+  ]
+}
