@@ -1,8 +1,6 @@
 # Student Management REST API
 
-Spring Boot 3.3.5, Java 17+, Maven. Data is kept in memory and resets on restart.
 
-**Author:** Sanjith Saha (IT24044), ICT, MBSTU
 
 ## Run
 In IntelliJ IDEA: open the folder, wait for Maven to download, then run `StudentApiApplication`.
